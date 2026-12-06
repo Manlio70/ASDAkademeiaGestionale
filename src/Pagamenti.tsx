@@ -56,24 +56,6 @@ async function caricaLogo(): Promise<string> {
   if (!risposta.ok) {
     throw new Error('Non riesco a trovare il logo nella cartella public.');
   }
-  async function caricaFirma(): Promise<string> {
-    const risposta = await fetch('/firma_manlio.jpg');
-
-    if (!risposta.ok) {
-      throw new Error('Non riesco a trovare il file della firma.');
-    }
-
-    const blob = await risposta.blob();
-
-    return new Promise((resolve, reject) => {
-      const lettore = new FileReader();
-
-      lettore.onload = () => resolve(lettore.result as string);
-      lettore.onerror = () =>
-        reject(new Error('Errore durante la lettura della firma.'));
-      lettore.readAsDataURL(blob);
-    });
-  }
   const blob = await risposta.blob();
 
   return new Promise((resolve, reject) => {
@@ -125,7 +107,6 @@ async function generaRicevutaPDF(
     format: [160, 120],
   });
 
-  const larghezza = 160;
 
   // Banda superiore.
   pdf.setFillColor(225, 225, 225);
