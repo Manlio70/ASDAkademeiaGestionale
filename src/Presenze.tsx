@@ -32,11 +32,6 @@ function intervalloMese(mese: string) {
   return { inizio, fine };
 }
 
-function formattaData(data: string) {
-  const [anno, mese, giorno] = data.split('-');
-  return `${giorno}/${mese}/${anno}`;
-}
-
 type PresenzeProps = {
   onTorna: () => void;
 };
