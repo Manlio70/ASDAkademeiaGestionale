@@ -93,7 +93,7 @@ function PrimaNota({ onTorna }: { onTorna: () => void }) {
     }
 
     if (errorePagamenti) {
-      setErrore((precedente) => precedente ? precedente + ' | ' : '' + 'Errore nel caricamento degli incassi: ' + errorePagamenti.message);
+      setErrore((precedente) => (precedente ? precedente + ' | ' : '') + 'Errore nel caricamento degli incassi: ' + errorePagamenti.message);
     }
 
     const pagamentiBase = pagamenti || [];
