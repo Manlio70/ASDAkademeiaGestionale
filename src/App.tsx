@@ -246,7 +246,7 @@ function App() {
   const [pagina, setPagina] = useState('home');
   const [nuovoSocio, setNuovoSocio] = useState(false);
 
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<any>({
     first_name: '',
     last_name: '',
     birth_date: '',
