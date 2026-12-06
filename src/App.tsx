@@ -269,7 +269,7 @@ function App() {
   });
 
   const aggiorna = (campo: string, valore: string | boolean) => {
-    setForm((prev) => ({ ...prev, [campo]: valore }));
+    setForm((prev: any) => ({ ...prev, [campo]: valore }));
   };
 
   if (window.location.pathname === '/richiesta-iscrizione') {
