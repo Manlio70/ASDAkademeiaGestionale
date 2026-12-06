@@ -4,6 +4,7 @@ import QuoteMensili from './QuoteMensili';
 import Pagamenti from './Pagamenti';
 import RichiestaIscrizione from './RichiestaIscrizione';
 import Presenze from './Presenze';
+import PrimaNota from './PrimaNota';
 import './App.css';
 function formattaData(data: string | null | undefined) {
   if (!data) return 'Non indicata';
@@ -369,7 +370,7 @@ function App() {
                 <h3>Presenze</h3>
                 <p>Registro allenamenti e riepilogo mensile</p>
               </div>
-              <div className="card">
+              <div className="card" onClick={() => setPagina('prima-nota')}>
                 <span>📒</span>
                 <h3>Prima nota</h3>
                 <p>Entrate e uscite</p>
@@ -1648,6 +1649,8 @@ function App() {
           <QuoteMensili onTorna={() => setPagina('home')} />
         ) : pagina === 'pagamenti' ? (
           <Pagamenti onTorna={() => setPagina('home')} />
+        ) : pagina === 'prima-nota' ? (
+          <PrimaNota onTorna={() => setPagina('home')} />
         ) : null}
       </main>
     </div>
